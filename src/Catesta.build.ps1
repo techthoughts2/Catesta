@@ -96,7 +96,7 @@ Enter-Build {
     $script:coverageThreshold = 95
 
     [version]$script:MinPesterVersion = '5.2.2'
-    [version]$script:MaxPesterVersion = '5.99.99'
+    [version]$script:MaxPesterVersion = '6.99.99'
 } #Enter-Build
 
 # Define headers as separator, task path, synopsis, and location, e.g. for Ctrl+Click in VSCode.
