@@ -303,7 +303,7 @@ Add-BuildTask Test {
             }
         }
 
-        $numberFails = $testResults.FailedCount
+        $numberFails = ($testResults.FailedCount + $testResults.FailedBlocksCount + $testResults.FailedContainersCount)
         Assert-Build($numberFails -eq 0) ('Failed "{0}" unit tests.' -f $numberFails)
 
         if ($testResults.CodeCoverage.CommandsExecutedCount -ne 0 -and $coverageThreshold -ne 0) {
@@ -627,7 +627,7 @@ Add-BuildTask IntegrationTest {
             }
         }
 
-        $numberFails = $testResults.FailedCount
+        $numberFails = ($testResults.FailedCount + $testResults.FailedBlocksCount + $testResults.FailedContainersCount)
         Assert-Build($numberFails -eq 0) ('Failed "{0}" unit tests.' -f $numberFails)
         Write-Build Green '      ...Pester Integration Tests Complete!'
     }
