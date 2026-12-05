@@ -24,7 +24,7 @@ Uses the Plaster framework to scaffold a PowerShell module that adheres to commu
 Based on selections made, generates the files and configuration required to integrate with a variety of CI/CD platforms,
 including options for easy cross-platform verification on Windows, Linux, and MacOS.
 InvokeBuild tasks will be created for validation, analysis, testing, and build automation.
-Basic Pester tests will be generated to get you started with either Pester 4 or Pester 5.
+Basic Pester tests will be generated to get you started with Pester 4, Pester 5, or Pester 6.
 Additional selections can generate other helpful files such as Git repository community files and VSCode project files.
 If no ModuleParameters are passed in, you will be prompted by Plaster for a decision on each template choice.
 If you pass in a partial ModuleParameters, you will be prompted by Plaster for any missing template decisions.
@@ -73,7 +73,7 @@ $moduleParameters = @{
     RepoType    = 'NONE'
     CodingStyle = 'Stroustrup'
     Help        = 'Yes'
-    Pester      = '5'
+    Pester      = '6'
     NoLogo      = $true
 }
 New-ModuleProject -ModuleParameters $moduleParameters -DestinationPath $outPutPath
@@ -102,7 +102,7 @@ $moduleParameters = @{
     Security       = 'SECURITY'
     CodingStyle    = 'Stroustrup'
     Help           = 'Yes'
-    Pester         = '5'
+    Pester         = '6'
     S3Bucket       = 'PSGallery'
     NoLogo         = $true
 }
@@ -132,7 +132,7 @@ $moduleParameters = @{
     Security    = 'SECURITY'
     CodingStyle = 'Stroustrup'
     Help        = 'Yes'
-    Pester      = '5'
+    Pester      = '6'
     S3Bucket    = 'PSGallery'
     NoLogo      = $true
 }
@@ -161,7 +161,7 @@ $moduleParameters = @{
     Security     = 'NONE'
     CodingStyle  = 'Stroustrup'
     Help         = 'Yes'
-    Pester       = '5'
+    Pester       = '6'
     NoLogo       = $true
 }
 New-ModuleProject -ModuleParameters $moduleParameters -DestinationPath $outPutPath
@@ -189,7 +189,7 @@ $moduleParameters = @{
     Security        = 'NONE'
     CodingStyle     = 'Stroustrup'
     Help            = 'Yes'
-    Pester          = '5'
+    Pester          = '6'
     PassThru        = $true
     NoLogo          = $true
 }
@@ -217,7 +217,7 @@ $moduleParameters = @{
     Security    = 'SECURITY'
     CodingStyle = 'Stroustrup'
     Help        = 'Yes'
-    Pester      = '5'
+    Pester      = '6'
     PassThru    = $true
     NoLogo      = $true
 }
@@ -247,7 +247,7 @@ $moduleParameters = @{
     Security      = 'SECURITY'
     CodingStyle   = 'Stroustrup'
     Help          = 'Yes'
-    Pester        = '5'
+    Pester        = '6'
     PassThru      = $true
     NoLogo        = $true
 }

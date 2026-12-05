@@ -65,6 +65,17 @@ elseif ($PLASTER_PARAM_Pester-eq '5') {
 }))
 '@
 }
+elseif ($PLASTER_PARAM_Pester-eq '6') {
+@'
+# https://github.com/pester/Pester
+[void]$modulesToInstall.Add(([PSCustomObject]@{
+    ModuleName    = 'Pester'
+    ModuleVersion = '6.2.0'
+    BucketName    = '<%=$PLASTER_PARAM_S3Bucket%>'
+    KeyPrefix     = ''
+}))
+'@
+}
 %>
 [void]$modulesToInstall.Add(([PSCustomObject]@{
             ModuleName    = 'InvokeBuild'

@@ -214,6 +214,8 @@ choices:
 name : Pester
 type : choice
 choices:
+    value : 6
+    help : Pester version 6
     value : 5
     help : Pester version 5
     value : 4
@@ -248,7 +250,7 @@ Security        = 'SECURITY'
 ReadtheDocs     = 'READTHEDOCS'
 RTDTheme        = 'READTHEDOCSTHEME'
 CodingStyle     = 'Stroustrup'
-Pester          = '5'
+Pester          = '6'
 
 
 }

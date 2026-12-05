@@ -117,6 +117,12 @@ elseif ($PLASTER_PARAM_Pester -eq '5') {
     [version]$script:MaxPesterVersion = '5.99.99'
 '@
 }
+elseif ($PLASTER_PARAM_Pester -eq '6') {
+        @'
+    [version]$script:MinPesterVersion = '6.0.0'
+    [version]$script:MaxPesterVersion = '6.99.99'
+'@
+}
 %>
 <%
 if ($PLASTER_PARAM_CICD -eq 'BITBUCKET' -or $PLASTER_PARAM_CICD -eq 'GITLAB') {
@@ -232,7 +238,7 @@ if ($PLASTER_PARAM_Pester -eq '4') {
         }
 '@
 }
-elseif ($PLASTER_PARAM_Pester -eq '5') {
+elseif ($PLASTER_PARAM_Pester -eq '5' -or $PLASTER_PARAM_Pester -eq '6') {
             @'
         $scriptAnalyzerParams = @{
             Path        = $script:TestsPath
@@ -347,7 +353,7 @@ if ($PLASTER_PARAM_Pester -eq '4') {
         $testResults = Invoke-Pester @invokePesterParams
 '@
 }
-elseif ($PLASTER_PARAM_Pester -eq '5') {
+elseif ($PLASTER_PARAM_Pester -eq '5' -or $PLASTER_PARAM_Pester -eq '6') {
             @'
         $pesterConfiguration = New-PesterConfiguration
         $pesterConfiguration.run.Path = $script:UnitTestsPath
@@ -411,7 +417,7 @@ if ($PLASTER_PARAM_Pester -eq '4') {
         }
 '@
 }
-elseif ($PLASTER_PARAM_Pester -eq '5') {
+elseif ($PLASTER_PARAM_Pester -eq '5' -or $PLASTER_PARAM_Pester -eq '6') {
             @'
         Write-Build Gray ('      ...CODE COVERAGE - CommandsExecutedCount: {0}' -f $testResults.CodeCoverage.CommandsExecutedCount)
         Write-Build Gray ('      ...CODE COVERAGE - CommandsAnalyzedCount: {0}' -f $testResults.CodeCoverage.CommandsAnalyzedCount)
@@ -461,7 +467,7 @@ if ($PLASTER_PARAM_Pester -eq '4') {
     Invoke-Pester @invokePesterParams
 '@
 }
-elseif ($PLASTER_PARAM_Pester -eq '5') {
+elseif ($PLASTER_PARAM_Pester -eq '5' -or $PLASTER_PARAM_Pester -eq '6') {
         @'
     $pesterConfiguration = New-PesterConfiguration
     $pesterConfiguration.run.Path = $script:UnitTestsPath
@@ -754,7 +760,7 @@ if ($PLASTER_PARAM_Pester -eq '4') {
         $testResults = Invoke-Pester @invokePesterParams
 '@
 }
-elseif ($PLASTER_PARAM_Pester -eq '5') {
+elseif ($PLASTER_PARAM_Pester -eq '5' -or $PLASTER_PARAM_Pester -eq '6') {
             @'
         $pesterConfiguration = New-PesterConfiguration
         $pesterConfiguration.run.Path = $script:IntegrationTestsPath

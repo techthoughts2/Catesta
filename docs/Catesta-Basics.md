@@ -62,7 +62,7 @@ New-VaultProject -DestinationPath $outPutPath
     * [A] Allman
     * [N] None
 * **Would you like to use platyPS to generate help documentation files for your project?** *Creates Markdown & external help for your module*
-* **Which version of Pester would you like to use?**: *Pester 4 or Pester 5*
+* **Which version of Pester would you like to use?**: *Pester 4, Pester 5, or Pester 6*
 
 #### Understanding CI/CD Tool Selection
 
@@ -165,13 +165,15 @@ Using platyPS simplifies the process of creating clear and effective inline help
 
 #### Understanding Pester Selection
 
-Catesta offers the option to select between version 4 and 5 of Pester, the leading testing framework for PowerShell.
+Catesta offers the option to select between version 4, 5, and 6 of Pester, the leading testing framework for PowerShell.
 
-By selecting either 4 or 5, you determine which version of Pester will be included in your project. Both versions have their own set of features and capabilities, so it is important to consider your project's specific needs when making a choice.
+The version you select determines which version of Pester will be included in your project. Each version has its own set of features and capabilities, so it is important to consider your project's specific needs when making a choice.
 
 Choosing version 4 will include Pester version 4 in your project, allowing you to write and run tests for your PowerShell code. This version has been widely adopted and tested, and offers a solid foundation for your testing needs.
 
-Choosing version 5, on the other hand, will include Pester version 5 in your project. This version offers several new features and improvements over version 4, including improved support for parallel testing, a simplified syntax for writing tests, and better performance.
+Choosing version 5 will include Pester version 5 in your project. This version offers several new features and improvements over version 4, including improved support for parallel testing, a simplified syntax for writing tests, and better performance.
+
+Choosing version 6 will include Pester version 6 in your project, and is the default. Version 6 keeps the version 5 way of writing tests, so the generated test files are the same, and removes the commands that version 5 had already deprecated, such as the dashless `Should Be` form and `Assert-MockCalled`.
 
 By selecting the appropriate version of Pester for your project, you can ensure that you have the tools you need to thoroughly test your code and make sure that it is working as expected.
 

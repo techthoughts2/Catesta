@@ -122,6 +122,7 @@
         </parameter>
         <!-- Pester -->
         <parameter name='Pester' type='choice' default='0' store='text' prompt='Which version of Pester would you like to use?'>
+            <choice label='&amp;6' help='Pester version 6' value='6'/>
             <choice label='&amp;5' help='Pester version 5' value='5'/>
             <choice label='&amp;4' help='Pester version 4' value='4'/>
         </parameter>
@@ -169,9 +170,9 @@
         <templateFile condition="$PLASTER_PARAM_Pester -eq '4'" source='..\Vault\src\Tests\v4\Unit\ExportedFunctions.Tests.ps1' destination='src\Tests\Unit\ExportedFunctions.Tests.ps1' />
         <templateFile condition="$PLASTER_PARAM_Pester -eq '4'" source='..\Vault\src\Tests\v4\Unit\Module-Function.Tests.ps1' destination='src\Tests\Unit\${PLASTER_PARAM_ModuleName}-Function.Tests.ps1' />
 
-        <templateFile condition="$PLASTER_PARAM_Pester -eq '5'" source='..\Vault\src\Tests\v5\Unit\PSVault-Module.Tests.ps1' destination='src\Tests\Unit\${PLASTER_PARAM_ModuleName}-Module.Tests.ps1' />
-        <templateFile condition="$PLASTER_PARAM_Pester -eq '5'" source='..\Vault\src\Tests\v5\Unit\ExportedFunctions.Tests.ps1' destination='src\Tests\Unit\ExportedFunctions.Tests.ps1' />
-        <templateFile condition="$PLASTER_PARAM_Pester -eq '5'" source='..\Vault\src\Tests\v5\Unit\Module-Function.Tests.ps1' destination='src\Tests\Unit\${PLASTER_PARAM_ModuleName}-Function.Tests.ps1' />
+        <templateFile condition="$PLASTER_PARAM_Pester -eq '5' -or $PLASTER_PARAM_Pester -eq '6'" source='..\Vault\src\Tests\v5\Unit\PSVault-Module.Tests.ps1' destination='src\Tests\Unit\${PLASTER_PARAM_ModuleName}-Module.Tests.ps1' />
+        <templateFile condition="$PLASTER_PARAM_Pester -eq '5' -or $PLASTER_PARAM_Pester -eq '6'" source='..\Vault\src\Tests\v5\Unit\ExportedFunctions.Tests.ps1' destination='src\Tests\Unit\ExportedFunctions.Tests.ps1' />
+        <templateFile condition="$PLASTER_PARAM_Pester -eq '5' -or $PLASTER_PARAM_Pester -eq '6'" source='..\Vault\src\Tests\v5\Unit\Module-Function.Tests.ps1' destination='src\Tests\Unit\${PLASTER_PARAM_ModuleName}-Function.Tests.ps1' />
 
         <!-- Repo -->
         <!-- _________gitignore -->
@@ -287,6 +288,7 @@
         <!-- Required modules -->
         <requireModule condition="$PLASTER_PARAM_Pester -eq '4'" name="Pester" minimumVersion="4.7.2" message="Without Pester, you will not be able to run the provided Pester test to validate your module manifest file.`nWithout version 4.5.0, VS Code will not display Pester warnings and errors in the Problems panel."/>
         <requireModule condition="$PLASTER_PARAM_Pester -eq '5'" name="Pester" minimumVersion="5.2.2" message="Without Pester, you will not be able to run the provided Pester test to validate your module manifest file."/>
+        <requireModule condition="$PLASTER_PARAM_Pester -eq '6'" name="Pester" minimumVersion="6.0.0" message="Without Pester, you will not be able to run the provided Pester test to validate your module manifest file."/>
         <requireModule name="InvokeBuild" minimumVersion="5.8.0" message="Without InvokeBuild, you will not be able to run local builds."/>
         <requireModule name="platyPS" requiredVersion ="0.12.0" message="This template requires platyPS v0.12.0 module to properly generate help."/>
         <requireModule name="Microsoft.PowerShell.SecretManagement" minimumVersion ="1.1.2" message="Without the PowerShell SecretManagement you will not be able to properly test your extension."/>

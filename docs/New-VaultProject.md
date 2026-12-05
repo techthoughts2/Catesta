@@ -71,7 +71,7 @@ $vaultParameters = @{
     CICD             = 'NONE'
     RepoType         = 'NONE'
     CodingStyle      = 'Stroustrup'
-    Pester           = '5'
+    Pester           = '6'
     NoLogo           = $true
 }
 New-VaultProject -VaultParameters $vaultParameters -DestinationPath $outPutPath
@@ -99,7 +99,7 @@ $vaultParameters = @{
     Contribute     = 'CONTRIBUTING'
     Security       = 'SECURITY'
     CodingStyle    = 'Stroustrup'
-    Pester         = '5'
+    Pester         = '6'
     S3Bucket       = 'PSGallery'
     NoLogo         = $true
 }
@@ -128,7 +128,7 @@ $vaultParameters = @{
     Contribute  = 'CONTRIBUTING'
     Security    = 'SECURITY'
     CodingStyle = 'Stroustrup'
-    Pester      = '5'
+    Pester      = '6'
     S3Bucket    = 'PSGallery'
     NoLogo      = $true
 }
@@ -156,7 +156,7 @@ $vaultParameters = @{
     Contribute   = 'NONE'
     Security     = 'NONE'
     CodingStyle  = 'Stroustrup'
-    Pester       = '5'
+    Pester       = '6'
     NoLogo       = $true
 }
 New-VaultProject -VaultParameters $vaultParameters -DestinationPath $outPutPath
@@ -183,7 +183,7 @@ $vaultParameters = @{
     Contribute      = 'NONE'
     Security        = 'NONE'
     CodingStyle     = 'Stroustrup'
-    Pester          = '5'
+    Pester          = '6'
     PassThru        = $true
     NoLogo          = $true
 }
@@ -210,7 +210,7 @@ $vaultParameters = @{
     Contribute  = 'CONTRIBUTING'
     Security    = 'SECURITY'
     CodingStyle = 'Stroustrup'
-    Pester      = '5'
+    Pester      = '6'
     PassThru    = $true
     NoLogo      = $true
 }
@@ -239,7 +239,7 @@ $vaultParameters = @{
     Contribute    = 'CONTRIBUTING'
     Security      = 'SECURITY'
     CodingStyle   = 'Stroustrup'
-    Pester        = '5'
+    Pester        = '6'
     PassThru      = $true
     NoLogo        = $true
 }

@@ -150,6 +150,7 @@
         </parameter>
         <!-- Pester -->
         <parameter name='Pester' type='choice' default='0' store='text' prompt='Which version of Pester would you like to use?'>
+            <choice label='&amp;6' help='Pester version 6' value='6'/>
             <choice label='&amp;5' help='Pester version 5' value='5'/>
             <choice label='&amp;4' help='Pester version 4' value='4'/>
         </parameter>
@@ -207,11 +208,11 @@
         <templateFile condition="$PLASTER_PARAM_Pester -eq '4'" source='..\Module\src\Tests\v4\Unit\Public\Public-Function.Tests.ps1' destination='src\Tests\Unit\Public\Get-HelloWorld.Tests.ps1' />
         <templateFile condition="$PLASTER_PARAM_Pester -eq '4'" source='..\Module\src\Tests\v4\Integration\SampleIntegrationTest.Tests.ps1' destination='src\Tests\Integration\SampleIntegrationTest.Tests.ps1' />
 
-        <templateFile condition="$PLASTER_PARAM_Pester -eq '5'" source='..\Module\src\Tests\v5\Unit\PSModule-Module.Tests.ps1' destination='src\Tests\Unit\${PLASTER_PARAM_ModuleName}-Module.Tests.ps1' />
-        <templateFile condition="$PLASTER_PARAM_Pester -eq '5'" source='..\Module\src\Tests\v5\Unit\ExportedFunctions.Tests.ps1' destination='src\Tests\Unit\ExportedFunctions.Tests.ps1' />
-        <templateFile condition="$PLASTER_PARAM_Pester -eq '5'" source='..\Module\src\Tests\v5\Unit\Private\Private-Function.Tests.ps1' destination='src\Tests\Unit\Private\Get-Day.Tests.ps1' />
-        <templateFile condition="$PLASTER_PARAM_Pester -eq '5'" source='..\Module\src\Tests\v5\Unit\Public\Public-Function.Tests.ps1' destination='src\Tests\Unit\Public\Get-HelloWorld.Tests.ps1' />
-        <templateFile condition="$PLASTER_PARAM_Pester -eq '5'" source='..\Module\src\Tests\v5\Integration\SampleIntegrationTest.Tests.ps1' destination='src\Tests\Integration\SampleIntegrationTest.Tests.ps1' />
+        <templateFile condition="$PLASTER_PARAM_Pester -eq '5' -or $PLASTER_PARAM_Pester -eq '6'" source='..\Module\src\Tests\v5\Unit\PSModule-Module.Tests.ps1' destination='src\Tests\Unit\${PLASTER_PARAM_ModuleName}-Module.Tests.ps1' />
+        <templateFile condition="$PLASTER_PARAM_Pester -eq '5' -or $PLASTER_PARAM_Pester -eq '6'" source='..\Module\src\Tests\v5\Unit\ExportedFunctions.Tests.ps1' destination='src\Tests\Unit\ExportedFunctions.Tests.ps1' />
+        <templateFile condition="$PLASTER_PARAM_Pester -eq '5' -or $PLASTER_PARAM_Pester -eq '6'" source='..\Module\src\Tests\v5\Unit\Private\Private-Function.Tests.ps1' destination='src\Tests\Unit\Private\Get-Day.Tests.ps1' />
+        <templateFile condition="$PLASTER_PARAM_Pester -eq '5' -or $PLASTER_PARAM_Pester -eq '6'" source='..\Module\src\Tests\v5\Unit\Public\Public-Function.Tests.ps1' destination='src\Tests\Unit\Public\Get-HelloWorld.Tests.ps1' />
+        <templateFile condition="$PLASTER_PARAM_Pester -eq '5' -or $PLASTER_PARAM_Pester -eq '6'" source='..\Module\src\Tests\v5\Integration\SampleIntegrationTest.Tests.ps1' destination='src\Tests\Integration\SampleIntegrationTest.Tests.ps1' />
 
         <!-- Repo -->
         <!-- _________gitignore -->
@@ -339,6 +340,7 @@
         <!-- Required modules -->
         <requireModule condition="$PLASTER_PARAM_Pester -eq '4'" name='Pester' minimumVersion='4.7.2' message='Without Pester, you will not be able to run the provided Pester test to validate your module manifest file.`nWithout version 4.5.0, VS Code will not display Pester warnings and errors in the Problems panel.'/>
         <requireModule condition="$PLASTER_PARAM_Pester -eq '5'" name='Pester' minimumVersion='5.2.2' message='Without Pester, you will not be able to run the provided Pester test to validate your module manifest file.'/>
+        <requireModule condition="$PLASTER_PARAM_Pester -eq '6'" name='Pester' minimumVersion='6.0.0' message='Without Pester, you will not be able to run the provided Pester test to validate your module manifest file.'/>
         <requireModule name='InvokeBuild' minimumVersion='5.8.0' message='Without InvokeBuild, you will not be able to run local builds.'/>
         <requireModule name='platyPS' requiredVersion ='0.12.0' message='This template requires platyPS v0.12.0 module to properly generate help.'/>
 
