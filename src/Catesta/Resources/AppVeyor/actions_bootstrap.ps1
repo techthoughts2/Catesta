@@ -27,6 +27,15 @@ elseif ($PLASTER_PARAM_Pester-eq '5') {
         }))
 '@
 }
+elseif ($PLASTER_PARAM_Pester-eq '6') {
+@'
+# https://github.com/pester/Pester
+[void]$modulesToInstall.Add(([PSCustomObject]@{
+            ModuleName    = 'Pester'
+            ModuleVersion = '6.2.0'
+        }))
+'@
+}
 %>
 # https://github.com/nightroman/Invoke-Build
 [void]$modulesToInstall.Add(([PSCustomObject]@{

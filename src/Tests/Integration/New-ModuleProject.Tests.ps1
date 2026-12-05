@@ -137,6 +137,43 @@ Describe 'Module Integration Tests' {
 
                 } #it
 
+                It 'should pin the build to Pester 6 when Pester 6 is selected' {
+                    $moduleParameters = @{
+                        VAULT       = 'text'
+                        ModuleName  = 'modulename'
+                        Description = 'text'
+                        Version     = '0.0.1'
+                        FN          = 'user full name'
+                        psClasses   = 'Yes'
+                        CICD        = 'NONE'
+                        RepoType    = 'NONE'
+                        CodingStyle = 'Stroustrup'
+                        Help        = 'Yes'
+                        Pester      = '6'
+                        S3Bucket    = 'PSGallery'
+                        PassThru    = $true
+                        NoLogo      = $true
+                    }
+                    $eval = New-ModuleProject -ModuleParameters $moduleParameters -DestinationPath $outPutPath
+                    $eval | Should -Not -BeNullOrEmpty
+
+                    $moduleOnlyFiles = Get-ChildItem -Path $outPutPathStar -Recurse -Force
+
+                    # Tests: Pester 6 uses the same test files as Pester 5
+                    $moduleOnlyFiles.Name.Contains('ExportedFunctions.Tests.ps1') | Should -BeExactly $true
+                    $moduleOnlyFiles.Name.Contains('modulename-Module.Tests.ps1') | Should -BeExactly $true
+                    $moduleOnlyFiles.Name.Contains('Get-HelloWorld.Tests.ps1') | Should -BeExactly $true
+                    $moduleOnlyFiles.Name.Contains('Get-Day.Tests.ps1') | Should -BeExactly $true
+
+                    $buildContent = Get-Content -Path $buildFile -Raw
+
+                    # Pester
+                    $buildContent | Should -BeLike '*6.0.0*'
+                    $buildContent | Should -BeLike '*6.99.99*'
+                    $buildContent | Should -Not -BeLike '*5.2.2*'
+
+                } #it
+
                 It 'should generate a module only scaffold with base elements with no MarkdownRepair if help is not selected' {
                     $moduleParameters = @{
                         VAULT       = 'text'
